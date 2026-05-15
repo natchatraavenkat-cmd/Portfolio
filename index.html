@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Natchatraa Venkat V - Resume</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#eef2ff,#f8fafc);
+    padding:40px;
+    overflow-x:hidden;
+}
+
+/* MAIN RESUME */
+
+.resume{
+    max-width:1050px;
+    margin:auto;
+    background:white;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 15px 45px rgba(0,0,0,0.12);
+    display:grid;
+    grid-template-columns:320px 1fr;
+    animation:fadeIn 1.2s ease;
+}
+
+/* LEFT PANEL */
+
+.left{
+    background:linear-gradient(180deg,#4f46e5,#7c3aed);
+    color:white;
+    padding:40px 30px;
+    position:relative;
+}
+
+.left::before{
+    content:'';
+    position:absolute;
+    width:250px;
+    height:250px;
+    background:rgba(255,255,255,0.08);
+    border-radius:50%;
+    top:-80px;
+    right:-80px;
+}
+
+.profile{
+    text-align:center;
+    position:relative;
+    z-index:1;
+}
+
+.profile img{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    border:5px solid rgba(255,255,255,0.3);
+    object-fit:cover;
+    transition:0.4s;
+}
+
+.profile img:hover{
+    transform:scale(1.05);
+}
+
+.profile h1{
+    margin-top:20px;
+    font-size:32px;
+    line-height:1.3;
+}
+
+.profile p{
+    margin-top:8px;
+    opacity:0.9;
+}
+
+.left-section{
+    margin-top:40px;
+    position:relative;
+    z-index:1;
+}
+
+.left-section h2{
+    margin-bottom:18px;
+    font-size:20px;
+    position:relative;
+}
+
+.left-section h2::after{
+    content:'';
+    width:50px;
+    height:3px;
+    background:white;
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    border-radius:10px;
+}
+
+.contact p,
+.languages p{
+    margin:12px 0;
+    line-height:1.6;
+    font-size:14px;
+}
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.skills span{
+    padding:8px 14px;
+    background:rgba(255,255,255,0.15);
+    border-radius:30px;
+    font-size:13px;
+    backdrop-filter:blur(6px);
+    transition:0.3s;
+}
+
+.skills span:hover{
+    background:white;
+    color:#4f46e5;
+    transform:translateY(-3px);
+}
+
+/* RIGHT PANEL */
+
+.right{
+    padding:45px;
+}
+
+.section{
+    margin-bottom:40px;
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.8s ease;
+}
+
+.section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.section h2{
+    color:#4f46e5;
+    margin-bottom:18px;
+    font-size:26px;
+    position:relative;
+}
+
+.section h2::after{
+    content:'';
+    width:70px;
+    height:4px;
+    background:#7c3aed;
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    border-radius:10px;
+}
+
+.about{
+    color:#475569;
+    line-height:1.9;
+    font-size:15px;
+    text-align:justify;
+}
+
+/* TIMELINE */
+
+.timeline{
+    border-left:3px solid #d1d5db;
+    padding-left:25px;
+}
+
+.timeline-item{
+    position:relative;
+    margin-bottom:28px;
+}
+
+.timeline-item::before{
+    content:'';
+    position:absolute;
+    left:-34px;
+    top:5px;
+    width:14px;
+    height:14px;
+    background:#7c3aed;
+    border-radius:50%;
+}
+
+.timeline-item h3{
+    color:#111827;
+    margin-bottom:5px;
+}
+
+.timeline-item p{
+    color:#64748b;
+    line-height:1.7;
+    font-size:14px;
+}
+
+/* ACHIEVEMENTS */
+
+.achievement-list li{
+    margin-bottom:15px;
+    color:#475569;
+    line-height:1.7;
+}
+
+/* BUTTONS */
+
+.buttons{
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+    color:white;
+    font-family:'Poppins',sans-serif;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:14px;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(79,70,229,0.3);
+}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    margin-top:40px;
+    color:#94a3b8;
+    font-size:14px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+    body{
+        padding:20px;
+    }
+
+    .resume{
+        grid-template-columns:1fr;
+    }
+
+    .right{
+        padding:35px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="resume">
+
+    <!-- LEFT SIDE -->
+
+    <div class="left">
+
+        <div class="profile">
+
+            <img src="https://i.pinimg.com/736x/5a/84/66/5a8466b4f9e4b13f62be7df0a5d5f8c1.jpg">
+
+            <h1>Natchatraa<br>Venkat V</h1>
+
+            <p>Student | Creative Learner</p>
+
+        </div>
+
+        <div class="left-section contact">
+
+            <h2>Contact</h2>
+
+            <p>📧 yourmail@example.com</p>
+            <p>📱 +91 XXXXX XXXXX</p>
+            <p>📍 Chennai, Tamil Nadu</p>
+
+        </div>
+
+        <div class="left-section">
+
+            <h2>Skills</h2>
+
+            <div class="skills">
+                <span>Communication</span>
+                <span>Leadership</span>
+                <span>Creativity</span>
+                <span>Teamwork</span>
+                <span>Adaptability</span>
+                <span>Organization</span>
+                <span>Time Management</span>
+                <span>Problem Solving</span>
+            </div>
+
+        </div>
+
+        <div class="left-section languages">
+
+            <h2>Languages</h2>
+
+            <p>English</p>
+            <p>Tamil</p>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="right">
+
+        <div class="section">
+
+            <h2>Profile Summary</h2>
+
+            <p class="about">
+                Motivated and creative individual with strong communication,
+                teamwork, and organizational skills. Passionate about learning
+                new concepts and participating in academic and creative
+                activities that contribute to personal and professional growth.
+                Known for adaptability, leadership qualities, and a positive
+                approach towards responsibilities and teamwork.
+            </p>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Education</h2>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <h3>School Name</h3>
+                    <p>Class / Grade</p>
+                    <p>2026 - Present</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Certifications & Activities</h3>
+                    <p>Participated in workshops, presentations, and creative competitions.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Achievements</h2>
+
+            <ul class="achievement-list">
+                <li>Actively participated in academic and creative competitions.</li>
+                <li>Successfully contributed to team projects and presentations.</li>
+                <li>Recognized for creativity, teamwork, and dedication.</li>
+                <li>Maintained consistent involvement in extracurricular activities.</li>
+            </ul>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Interests</h2>
+
+            <p class="about">
+                Design, creative projects, teamwork activities, public speaking,
+                event participation, and continuous learning.
+            </p>
+
+        </div>
+
+        <div class="buttons">
+            <button onclick="window.print()">Download Resume</button>
+
+            <button onclick="changeTheme()">Change Theme</button>
+        </div>
+
+        <div class="footer">
+            © 2026 Natchatraa Venkat V
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* SCROLL ANIMATION */
+
+const sections = document.querySelectorAll('.section');
+
+window.addEventListener('scroll', () => {
+
+    sections.forEach(section => {
+
+        const sectionTop = section.getBoundingClientRect().top;
+
+        if(sectionTop < window.innerHeight - 100){
+            section.classList.add('show');
+        }
+
+    });
+
+});
+
+/* INITIAL LOAD */
+
+window.dispatchEvent(new Event('scroll'));
+
+/* THEME SWITCHER */
+
+let darkMode = false;
+
+function changeTheme(){
+
+    if(!darkMode){
+
+        document.body.style.background =
+        "linear-gradient(135deg,#0f172a,#1e1b4b)";
+
+        document.querySelector('.resume').style.background =
+        "#111827";
+
+        document.querySelector('.right').style.color =
+        "white";
+
+        darkMode = true;
+
+    }else{
+
+        document.body.style.background =
+        "linear-gradient(135deg,#eef2ff,#f8fafc)";
+
+        document.querySelector('.resume').style.background =
+        "white";
+
+        document.querySelector('.right').style.color =
+        "#1e293b";
+
+        darkMode = false;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
